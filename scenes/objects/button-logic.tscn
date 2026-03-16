@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ctk6yan11qion"]
+
+[ext_resource type="Script" uid="uid://sckqk0ksc1qq" path="res://scripts/objects/ButtonObject.cs" id="1_qjhew"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nlitv"]
+size = Vector2(45, 14)
+
+[node name="ButtonLogic" type="Area2D" unique_id=1530320414]
+collision_layer = 4
+script = ExtResource("1_qjhew")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1651713627]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_nlitv")

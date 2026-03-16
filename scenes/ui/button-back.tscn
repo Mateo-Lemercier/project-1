@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bq3filmav2eyr"]
+
+[ext_resource type="Theme" uid="uid://dxrdrn2rxsmj3" path="res://resources/themes/button-secondary.tres" id="1_idw18"]
+[ext_resource type="Texture2D" uid="uid://cy0flh6k7kkwk" path="res://textures/ui/button-orange-mid.png" id="2_flmpq"]
+[ext_resource type="Script" uid="uid://bv1f631h1wo2" path="res://scripts/ButtonMenu.cs" id="3_4nxbr"]
+
+[node name="Back" type="Button" unique_id=341095659]
+offset_right = 160.0
+offset_bottom = 64.0
+theme = ExtResource("1_idw18")
+theme_override_colors/font_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_focus_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_hover_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_disabled_color = Color(0.972549, 0.972549, 0.972549, 1)
+button_mask = 3
+text = "Back"
+icon = ExtResource("2_flmpq")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_4nxbr")

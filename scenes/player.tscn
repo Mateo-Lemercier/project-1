@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://baumdm6ilv4va"]
+
+[ext_resource type="Script" uid="uid://dx5gljdoff6ml" path="res://scripts/Player.cs" id="1_g2els"]
+[ext_resource type="Script" uid="uid://dyguhsokw8gjv" path="res://scripts/TempAnimationPlayer.cs" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://dir7x0h7wqq11" path="res://textures/characters-atlas.png" id="2_qhqgy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+resource_local_to_scene = true
+atlas = ExtResource("2_qhqgy")
+region = Rect2(186, 0, 186, 186)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
+radius = 24.0
+height = 54.0
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.775]
+}
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+resource_name = "dash"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.775, 0.388, 0.775]
+}
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+resource_name = "idle"
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dqkch"]
+_data = {
+&"RESET": SubResource("Animation_dqkch"),
+&"dash": SubResource("Animation_qlg0r"),
+&"idle": SubResource("Animation_qhqgy")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=295667286]
+collision_mask = 6
+script = ExtResource("1_g2els")
+Acceleration = 80.0
+Deceleration = 40.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=50729334]
+z_index = 1
+scale = Vector2(0.775, 0.775)
+texture = SubResource("AtlasTexture_tuyoq")
+offset = Vector2(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=138968118]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_qhqgy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1627387270]
+libraries/ = SubResource("AnimationLibrary_dqkch")
+script = ExtResource("2_g2els")

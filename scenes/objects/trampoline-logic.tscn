@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://8lqg4kdv1wvs"]
+
+[ext_resource type="Script" uid="uid://dw631ggv8akko" path="res://scripts/objects/TrampolineObject.cs" id="1_qcujf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24uxs"]
+size = Vector2(50, 30)
+
+[node name="TrampolineLogic" type="Area2D" unique_id=322618938]
+collision_layer = 4
+script = ExtResource("1_qcujf")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1750477025]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_24uxs")
+
+[node name="Timer" type="Timer" parent="." unique_id=260412986]
+wait_time = 0.1
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="Retract"]

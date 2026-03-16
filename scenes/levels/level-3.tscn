@@ -1,0 +1,656 @@
+[gd_scene format=4 uid="uid://ersqej32723j"]
+
+[ext_resource type="Script" uid="uid://kjn33y0nr6o7" path="res://scripts/Level.cs" id="1_7yn3j"]
+[ext_resource type="Script" uid="uid://cya7qjwqgiwr0" path="res://scripts/abilities/DoubleJump.cs" id="2_fwkn0"]
+[ext_resource type="Script" uid="uid://c8rbyjuc66r57" path="res://scripts/abilities/Dash.cs" id="3_kia3i"]
+[ext_resource type="TileSet" uid="uid://dwh7b4c5axvwx" path="res://resources/objects-tileset.tres" id="4_i1e88"]
+[ext_resource type="Script" uid="uid://c8n5urh232hkv" path="res://scripts/ObjectsTileMap.cs" id="5_245wl"]
+[ext_resource type="PackedScene" uid="uid://btb7n2aptubv6" path="res://scenes/objects/spike-logic.tscn" id="6_efoht"]
+[ext_resource type="Script" uid="uid://cre7hchvhhsy1" path="res://scripts/objects/DisappearingObject.cs" id="7_5ki38"]
+[ext_resource type="PackedScene" uid="uid://ctk6yan11qion" path="res://scenes/objects/button-logic.tscn" id="8_v5bes"]
+[ext_resource type="PackedScene" uid="uid://8lqg4kdv1wvs" path="res://scenes/objects/trampoline-logic.tscn" id="9_ku6ep"]
+[ext_resource type="TileSet" uid="uid://e0xtwq34ksiq" path="res://resources/platforms-tileset.tres" id="10_gr3p1"]
+
+[sub_resource type="Resource" id="Resource_ieimj"]
+script = ExtResource("2_fwkn0")
+metadata/_custom_type_script = "uid://cya7qjwqgiwr0"
+
+[sub_resource type="Resource" id="Resource_a1qmq"]
+script = ExtResource("3_kia3i")
+metadata/_custom_type_script = "uid://c8rbyjuc66r57"
+
+[node name="Level 3" type="Node" unique_id=1899219776]
+script = ExtResource("1_7yn3j")
+Index = 3
+Player1Abilities = [SubResource("Resource_ieimj")]
+Player2Abilities = [SubResource("Resource_a1qmq")]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1536608683]
+z_index = -1
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.40392157, 0.7764706, 0.9647059, 1)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1111435796]
+wait_time = 0.25
+one_shot = true
+autostart = true
+
+[node name="Player1Spawn" type="Marker2D" parent="." unique_id=1223417728]
+position = Vector2(224, 1000)
+
+[node name="Player2Spawn" type="Marker2D" parent="." unique_id=1279025410]
+position = Vector2(124, 995)
+
+[node name="ObjectsTileMap" type="TileMapLayer" parent="." unique_id=1161637718]
+position = Vector2(0, -28)
+scale = Vector2(0.25, 0.25)
+tile_map_data = PackedByteArray("AAABABAAAgAFAAEAAAAcABAAAgAHAAEAAAAFABAAAgACAAIAAAAFAA8AAgACAAEAAAAFAA4AAgACAAAAAAAGAAsAAgABAAEAAAAIAAwAAgAAAAIAAAAJAAsAAgABAAEAAAAGAAwAAgAFAAMAAAAHAAwAAgAHAAMAAAANAAwAAgAAAAMAAAAEAAwAAgAEAAUAAAAEAAsAAgAEAAMAAAACAAkAAgABAAEAAAABAAoAAgAAAAEAAAADAAoAAgABAAIAAAAMAAwAAgAAAAUAAAANAAsAAgABAAQAAAAEAAgAAgAFAAAAAAAFAAgAAgAGAAAAAAAGAAgAAgAGAAAAAAAHAAgAAgAHAAAAAAAFAAkAAgAAAAIAAAAGAAkAAgAAAAIAAAAHAAkAAgAAAAIAAAAHAAcAAgABAAEAAAADAAcAAgAAAAIAAAAEAAYAAgAFAAAAAAABAAcAAgAJAAIAAAADAAMAAgABAAIAAAACAAIAAgAAAAEAAAAFAAIAAgAAAAIAAAAKAAUAAgAAAAgAAAAJAAUAAgAAAAgAAAAKAAQAAgABAAcAAAAJAAQAAgABAAcAAAANAAMAAgABAAIAAAAMAAEAAgABAAEAAAAHAAQAAgABAAEAAAAFAAQAAgAAAAcAAAANAAcAAgABAAIAAAAMAAgAAgAAAAIAAAABAAMAAgABAAEAAAALAA4AAgABAAEAAAAMABAAAgAAAAEAAAAKABAAAgAAAAIAAAAJABAAAgAAAAIAAAAJAA4AAgABAAEAAAAPABAAAgAAAAIAAAANAAUAAgAAAAIAAAAMAAUAAgAAAAIAAAAFAAUAAgAAAAkAAAAOAAsAAgAEAAkAAAAOAAwAAgAEAAsAAAAHABAAAgAAAAYAAAALAAcAAgAAAAgAAAAHAAUAAgAJAAIAAAAQAA8AAgAIAAYAAAAHAA4AAgABAAEAAAAOABAAAgAAAAgAAAAIABAAAgAAAAgAAAARAAwAAgAAAAEAAAASAAkAAgABAAIAAAASAAUAAgABAAIAAAAQAAYAAgAAAAIAAAARAAUAAgABAAEAAAAPAAYAAgAJAAIAAAAGAAIAAgAAAAIAAAAFAAEAAgABAAEAAAAGAAEAAgABAAEAAAAHAAEAAgABAAEAAAAIAAEAAgABAAEAAAAJAAEAAgABAAEAAAAIAAIAAgAAAAIAAAAJAAIAAgAAAAIAAAALAAIAAgAAAAIAAAARAAMAAgAAAAIAAAASAAMAAgAAAAIAAAATAAIAAgAAAAIAAAARAAEAAgABAAEAAAAUAA8AAgAEAAkAAAAUABAAAgAEAAsAAAATABAAAgAAAAMAAAAPAAIAAgABAAcAAAATAAEAAgABAAQAAAARAAYAAgAAAAUAAAAUAAUAAgAAAAgAAAAVAAgAAgAAAAUAAAARABAAAgAAAAYAAAAVABAAAgAAAAIAAAAWABAAAgAAAAIAAAAVAA8AAgABAAEAAAAWAA8AAgABAAEAAAAYAA4AAgABAAIAAAAXAA8AAgABAAsAAAAWAA0AAgAAAAUAAAAVAAoAAgAAAAMAAAAXAAoAAgAAAAkAAAAbAAwAAgAAAAUAAAAbAAgAAgAAAAYAAAAXAAgAAgAAAAsAAAAYAAoAAgAIAAYAAAAaAAgAAgAIAAkAAAAZAAcAAgAHAAYAAAAYAAcAAgAGAAYAAAAXAAcAAgAFAAYAAAAcAAgAAgAIAAMAAAAZAAoAAgAAAAUAAAAaAAUAAgABAAEAAAAWAAIAAgABAAEAAAAaAAIAAgABAAEAAAAcAAIAAgABAAEAAAAbAAIAAgABAAEAAAAdAAMAAgAAAAMAAAAcAAUAAgAAAAQAAAAaABAAAgAAAAMAAAAYAAwAAgABAAoAAAAXAAYAAgAAAAEAAAA=")
+tile_set = ExtResource("4_i1e88")
+script = ExtResource("5_245wl")
+
+[node name="ObjectsLogic" type="Node" parent="." unique_id=511025791]
+
+[node name="SpikeLogic" parent="ObjectsLogic" unique_id=50842954 instance=ExtResource("6_efoht")]
+position = Vector2(403, 685)
+rotation = 3.1415927
+Cell = Vector2i(6, 11)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33272" parent="ObjectsLogic" unique_id=2080173615 instance=ExtResource("6_efoht")]
+position = Vector2(527, 747)
+Cell = Vector2i(8, 12)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33273" parent="ObjectsLogic" unique_id=1532242002 instance=ExtResource("6_efoht")]
+position = Vector2(589, 685)
+rotation = 3.1415927
+Cell = Vector2i(9, 11)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@Node@33274" type="Node" parent="ObjectsLogic" unique_id=976693147 groups=["Red"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(6, 12)
+AtlasCoords = Vector2i(5, 3)
+
+[node name="@Node@33275" type="Node" parent="ObjectsLogic" unique_id=1043208396 groups=["Red"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(7, 12)
+AtlasCoords = Vector2i(7, 3)
+
+[node name="ButtonLogic" parent="ObjectsLogic" unique_id=1530320414 groups=["Red"] instance=ExtResource("8_v5bes")]
+position = Vector2(837, 747)
+Cell = Vector2i(13, 12)
+AtlasCoords = Vector2i(0, 3)
+Color = "Red"
+
+[node name="@Node@33276" type="Node" parent="ObjectsLogic" unique_id=817436268 groups=["Red"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(4, 12)
+AtlasCoords = Vector2i(4, 5)
+
+[node name="@Node@33277" type="Node" parent="ObjectsLogic" unique_id=1092714235 groups=["Red"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(4, 11)
+AtlasCoords = Vector2i(4, 3)
+
+[node name="@StaticBody2D@33278" parent="ObjectsLogic" unique_id=787274824 instance=ExtResource("6_efoht")]
+position = Vector2(155, 561)
+rotation = 3.1415927
+Cell = Vector2i(2, 9)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33279" parent="ObjectsLogic" unique_id=1597323454 instance=ExtResource("6_efoht")]
+position = Vector2(93, 623)
+rotation = 1.5707964
+Cell = Vector2i(1, 10)
+AtlasCoords = Vector2i(0, 1)
+
+[node name="@StaticBody2D@33280" parent="ObjectsLogic" unique_id=1469868466 instance=ExtResource("6_efoht")]
+position = Vector2(217, 623)
+rotation = 4.712389
+Cell = Vector2i(3, 10)
+AtlasCoords = Vector2i(1, 2)
+
+[node name="@StaticBody2D@33281" parent="ObjectsLogic" unique_id=578157216 groups=["Red"] instance=ExtResource("6_efoht")]
+position = Vector2(775, 747)
+Cell = Vector2i(12, 12)
+AtlasCoords = Vector2i(0, 5)
+
+[node name="@StaticBody2D@33282" parent="ObjectsLogic" unique_id=1780809438 groups=["Red"] instance=ExtResource("6_efoht")]
+position = Vector2(837, 685)
+rotation = 3.1415927
+Cell = Vector2i(13, 11)
+AtlasCoords = Vector2i(1, 4)
+
+[node name="@StaticBody2D@33283" parent="ObjectsLogic" unique_id=381211687 instance=ExtResource("6_efoht")]
+position = Vector2(341, 561)
+Cell = Vector2i(5, 9)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33284" parent="ObjectsLogic" unique_id=1509774161 instance=ExtResource("6_efoht")]
+position = Vector2(403, 561)
+Cell = Vector2i(6, 9)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33285" parent="ObjectsLogic" unique_id=829206981 instance=ExtResource("6_efoht")]
+position = Vector2(465, 561)
+Cell = Vector2i(7, 9)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33286" parent="ObjectsLogic" unique_id=2048698451 instance=ExtResource("6_efoht")]
+position = Vector2(465, 437)
+rotation = 3.1415927
+Cell = Vector2i(7, 7)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33287" parent="ObjectsLogic" unique_id=796482709 instance=ExtResource("6_efoht")]
+position = Vector2(217, 437)
+Cell = Vector2i(3, 7)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="TrampolineLogic" parent="ObjectsLogic" unique_id=322618938 instance=ExtResource("9_ku6ep")]
+position = Vector2(93, 437)
+Cell = Vector2i(1, 7)
+AtlasCoords = Vector2i(9, 2)
+
+[node name="@StaticBody2D@33288" parent="ObjectsLogic" unique_id=956840838 instance=ExtResource("6_efoht")]
+position = Vector2(217, 189)
+rotation = 4.712389
+Cell = Vector2i(3, 3)
+AtlasCoords = Vector2i(1, 2)
+
+[node name="@StaticBody2D@33289" parent="ObjectsLogic" unique_id=1215954205 instance=ExtResource("6_efoht")]
+position = Vector2(155, 127)
+rotation = 1.5707964
+Cell = Vector2i(2, 2)
+AtlasCoords = Vector2i(0, 1)
+
+[node name="@StaticBody2D@33290" parent="ObjectsLogic" unique_id=1704964010 instance=ExtResource("6_efoht")]
+position = Vector2(341, 127)
+Cell = Vector2i(5, 2)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33291" parent="ObjectsLogic" unique_id=934144983 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(651, 313)
+Cell = Vector2i(10, 5)
+AtlasCoords = Vector2i(0, 8)
+
+[node name="@StaticBody2D@33292" parent="ObjectsLogic" unique_id=884915566 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(589, 313)
+Cell = Vector2i(9, 5)
+AtlasCoords = Vector2i(0, 8)
+
+[node name="@StaticBody2D@33293" parent="ObjectsLogic" unique_id=1098669868 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(651, 251)
+rotation = 3.1415927
+Cell = Vector2i(10, 4)
+AtlasCoords = Vector2i(1, 7)
+
+[node name="@StaticBody2D@33294" parent="ObjectsLogic" unique_id=49499202 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(589, 251)
+rotation = 3.1415927
+Cell = Vector2i(9, 4)
+AtlasCoords = Vector2i(1, 7)
+
+[node name="@StaticBody2D@33295" parent="ObjectsLogic" unique_id=262164605 instance=ExtResource("6_efoht")]
+position = Vector2(837, 189)
+rotation = 4.712389
+Cell = Vector2i(13, 3)
+AtlasCoords = Vector2i(1, 2)
+
+[node name="@StaticBody2D@33296" parent="ObjectsLogic" unique_id=1688367658 instance=ExtResource("6_efoht")]
+position = Vector2(775, 65)
+rotation = 3.1415927
+Cell = Vector2i(12, 1)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33297" parent="ObjectsLogic" unique_id=1977508587 instance=ExtResource("6_efoht")]
+position = Vector2(465, 251)
+rotation = 3.1415927
+Cell = Vector2i(7, 4)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33298" parent="ObjectsLogic" unique_id=1571234204 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(341, 251)
+rotation = 1.5707964
+Cell = Vector2i(5, 4)
+AtlasCoords = Vector2i(0, 7)
+
+[node name="@StaticBody2D@33299" parent="ObjectsLogic" unique_id=1424429108 instance=ExtResource("6_efoht")]
+position = Vector2(837, 437)
+rotation = 4.712389
+Cell = Vector2i(13, 7)
+AtlasCoords = Vector2i(1, 2)
+
+[node name="@StaticBody2D@33300" parent="ObjectsLogic" unique_id=432521761 instance=ExtResource("6_efoht")]
+position = Vector2(775, 499)
+Cell = Vector2i(12, 8)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33301" parent="ObjectsLogic" unique_id=614597315 instance=ExtResource("6_efoht")]
+position = Vector2(93, 189)
+rotation = 3.1415927
+Cell = Vector2i(1, 3)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33302" parent="ObjectsLogic" unique_id=1700323641 instance=ExtResource("6_efoht")]
+position = Vector2(713, 871)
+rotation = 3.1415927
+Cell = Vector2i(11, 14)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33303" parent="ObjectsLogic" unique_id=507650354 instance=ExtResource("6_efoht")]
+position = Vector2(775, 995)
+rotation = 1.5707964
+Cell = Vector2i(12, 16)
+AtlasCoords = Vector2i(0, 1)
+
+[node name="@StaticBody2D@33304" parent="ObjectsLogic" unique_id=2041166697 instance=ExtResource("6_efoht")]
+position = Vector2(651, 995)
+Cell = Vector2i(10, 16)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33305" parent="ObjectsLogic" unique_id=847747594 instance=ExtResource("6_efoht")]
+position = Vector2(589, 995)
+Cell = Vector2i(9, 16)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33306" parent="ObjectsLogic" unique_id=172289072 instance=ExtResource("6_efoht")]
+position = Vector2(589, 871)
+rotation = 3.1415927
+Cell = Vector2i(9, 14)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33307" parent="ObjectsLogic" unique_id=1318753395 instance=ExtResource("6_efoht")]
+position = Vector2(961, 995)
+Cell = Vector2i(15, 16)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33308" parent="ObjectsLogic" unique_id=1296248499 instance=ExtResource("6_efoht")]
+position = Vector2(837, 313)
+Cell = Vector2i(13, 5)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33309" parent="ObjectsLogic" unique_id=957301266 instance=ExtResource("6_efoht")]
+position = Vector2(775, 313)
+Cell = Vector2i(12, 5)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@Area2D@33310" parent="ObjectsLogic" unique_id=94402636 groups=["Green"] instance=ExtResource("8_v5bes")]
+position = Vector2(341, 313)
+Cell = Vector2i(5, 5)
+AtlasCoords = Vector2i(0, 9)
+Color = "Green"
+
+[node name="@Node@33311" type="Node" parent="ObjectsLogic" unique_id=975533237 groups=["Green"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(14, 11)
+AtlasCoords = Vector2i(4, 9)
+
+[node name="@Node@33312" type="Node" parent="ObjectsLogic" unique_id=1028815594 groups=["Green"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(14, 12)
+AtlasCoords = Vector2i(4, 11)
+
+[node name="@Area2D@33313" parent="ObjectsLogic" unique_id=1775546992 groups=["Yellow"] instance=ExtResource("8_v5bes")]
+position = Vector2(465, 995)
+Cell = Vector2i(7, 16)
+AtlasCoords = Vector2i(0, 6)
+Color = "Yellow"
+
+[node name="@StaticBody2D@33314" parent="ObjectsLogic" unique_id=1582162903 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(713, 437)
+Cell = Vector2i(11, 7)
+AtlasCoords = Vector2i(0, 8)
+
+[node name="@Area2D@33315" parent="ObjectsLogic" unique_id=1970856664 instance=ExtResource("9_ku6ep")]
+position = Vector2(465, 313)
+Cell = Vector2i(7, 5)
+AtlasCoords = Vector2i(9, 2)
+
+[node name="@Node@33316" type="Node" parent="ObjectsLogic" unique_id=1960289129 groups=["Yellow"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(16, 15)
+AtlasCoords = Vector2i(8, 6)
+
+[node name="@StaticBody2D@33317" parent="ObjectsLogic" unique_id=1687273383 instance=ExtResource("6_efoht")]
+position = Vector2(465, 871)
+rotation = 3.1415927
+Cell = Vector2i(7, 14)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33318" parent="ObjectsLogic" unique_id=1658121617 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(899, 995)
+Cell = Vector2i(14, 16)
+AtlasCoords = Vector2i(0, 8)
+
+[node name="@StaticBody2D@33319" parent="ObjectsLogic" unique_id=1300503842 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(527, 995)
+Cell = Vector2i(8, 16)
+AtlasCoords = Vector2i(0, 8)
+
+[node name="@StaticBody2D@33320" parent="ObjectsLogic" unique_id=210915980 instance=ExtResource("6_efoht")]
+position = Vector2(1085, 747)
+rotation = 1.5707964
+Cell = Vector2i(17, 12)
+AtlasCoords = Vector2i(0, 1)
+
+[node name="@StaticBody2D@33321" parent="ObjectsLogic" unique_id=1110412618 instance=ExtResource("6_efoht")]
+position = Vector2(1147, 561)
+rotation = 4.712389
+Cell = Vector2i(18, 9)
+AtlasCoords = Vector2i(1, 2)
+
+[node name="@StaticBody2D@33322" parent="ObjectsLogic" unique_id=2106465553 instance=ExtResource("6_efoht")]
+position = Vector2(1147, 313)
+rotation = 4.712389
+Cell = Vector2i(18, 5)
+AtlasCoords = Vector2i(1, 2)
+
+[node name="@StaticBody2D@33323" parent="ObjectsLogic" unique_id=235170536 instance=ExtResource("6_efoht")]
+position = Vector2(1023, 375)
+Cell = Vector2i(16, 6)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33324" parent="ObjectsLogic" unique_id=1801950784 instance=ExtResource("6_efoht")]
+position = Vector2(1085, 313)
+rotation = 3.1415927
+Cell = Vector2i(17, 5)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@Area2D@33325" parent="ObjectsLogic" unique_id=474725277 instance=ExtResource("9_ku6ep")]
+position = Vector2(961, 375)
+Cell = Vector2i(15, 6)
+AtlasCoords = Vector2i(9, 2)
+
+[node name="@StaticBody2D@33326" parent="ObjectsLogic" unique_id=180747532 instance=ExtResource("6_efoht")]
+position = Vector2(403, 127)
+Cell = Vector2i(6, 2)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33327" parent="ObjectsLogic" unique_id=1726817677 instance=ExtResource("6_efoht")]
+position = Vector2(341, 65)
+rotation = 3.1415927
+Cell = Vector2i(5, 1)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33328" parent="ObjectsLogic" unique_id=1124620426 instance=ExtResource("6_efoht")]
+position = Vector2(403, 65)
+rotation = 3.1415927
+Cell = Vector2i(6, 1)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33329" parent="ObjectsLogic" unique_id=632440068 instance=ExtResource("6_efoht")]
+position = Vector2(465, 65)
+rotation = 3.1415927
+Cell = Vector2i(7, 1)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33330" parent="ObjectsLogic" unique_id=612312262 instance=ExtResource("6_efoht")]
+position = Vector2(527, 65)
+rotation = 3.1415927
+Cell = Vector2i(8, 1)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33331" parent="ObjectsLogic" unique_id=2008565617 instance=ExtResource("6_efoht")]
+position = Vector2(589, 65)
+rotation = 3.1415927
+Cell = Vector2i(9, 1)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33332" parent="ObjectsLogic" unique_id=18231718 instance=ExtResource("6_efoht")]
+position = Vector2(527, 127)
+Cell = Vector2i(8, 2)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33333" parent="ObjectsLogic" unique_id=789792482 instance=ExtResource("6_efoht")]
+position = Vector2(589, 127)
+Cell = Vector2i(9, 2)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33334" parent="ObjectsLogic" unique_id=2074859509 instance=ExtResource("6_efoht")]
+position = Vector2(713, 127)
+Cell = Vector2i(11, 2)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33335" parent="ObjectsLogic" unique_id=2053554363 instance=ExtResource("6_efoht")]
+position = Vector2(1085, 189)
+Cell = Vector2i(17, 3)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33336" parent="ObjectsLogic" unique_id=1984711035 instance=ExtResource("6_efoht")]
+position = Vector2(1147, 189)
+Cell = Vector2i(18, 3)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33337" parent="ObjectsLogic" unique_id=42308243 instance=ExtResource("6_efoht")]
+position = Vector2(1209, 127)
+Cell = Vector2i(19, 2)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33338" parent="ObjectsLogic" unique_id=1512374383 instance=ExtResource("6_efoht")]
+position = Vector2(1085, 65)
+rotation = 3.1415927
+Cell = Vector2i(17, 1)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@Node@33339" type="Node" parent="ObjectsLogic" unique_id=1994298974 groups=["Green"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(20, 15)
+AtlasCoords = Vector2i(4, 9)
+
+[node name="@Node@33340" type="Node" parent="ObjectsLogic" unique_id=311382100 groups=["Green"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(20, 16)
+AtlasCoords = Vector2i(4, 11)
+
+[node name="@Area2D@33341" parent="ObjectsLogic" unique_id=718053328 groups=["Red"] instance=ExtResource("8_v5bes")]
+position = Vector2(1209, 995)
+Cell = Vector2i(19, 16)
+AtlasCoords = Vector2i(0, 3)
+Color = "Red"
+
+[node name="@StaticBody2D@33342" parent="ObjectsLogic" unique_id=1419937409 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(961, 127)
+rotation = 3.1415927
+Cell = Vector2i(15, 2)
+AtlasCoords = Vector2i(1, 7)
+
+[node name="@StaticBody2D@33343" parent="ObjectsLogic" unique_id=1408603231 groups=["Red"] instance=ExtResource("6_efoht")]
+position = Vector2(1209, 65)
+rotation = 3.1415927
+Cell = Vector2i(19, 1)
+AtlasCoords = Vector2i(1, 4)
+
+[node name="@StaticBody2D@33344" parent="ObjectsLogic" unique_id=1938417527 groups=["Red"] instance=ExtResource("6_efoht")]
+position = Vector2(1085, 375)
+Cell = Vector2i(17, 6)
+AtlasCoords = Vector2i(0, 5)
+
+[node name="@StaticBody2D@33345" parent="ObjectsLogic" unique_id=547194338 groups=["Yellow"] instance=ExtResource("6_efoht")]
+position = Vector2(1271, 313)
+Cell = Vector2i(20, 5)
+AtlasCoords = Vector2i(0, 8)
+
+[node name="@StaticBody2D@33346" parent="ObjectsLogic" unique_id=1327076145 groups=["Red"] instance=ExtResource("6_efoht")]
+position = Vector2(1333, 499)
+Cell = Vector2i(21, 8)
+AtlasCoords = Vector2i(0, 5)
+
+[node name="@Area2D@33347" parent="ObjectsLogic" unique_id=841890927 groups=["Yellow"] instance=ExtResource("8_v5bes")]
+position = Vector2(1085, 995)
+Cell = Vector2i(17, 16)
+AtlasCoords = Vector2i(0, 6)
+Color = "Yellow"
+
+[node name="@StaticBody2D@33348" parent="ObjectsLogic" unique_id=106522276 instance=ExtResource("6_efoht")]
+position = Vector2(1333, 995)
+Cell = Vector2i(21, 16)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33349" parent="ObjectsLogic" unique_id=1650844302 instance=ExtResource("6_efoht")]
+position = Vector2(1395, 995)
+Cell = Vector2i(22, 16)
+AtlasCoords = Vector2i(0, 2)
+
+[node name="@StaticBody2D@33350" parent="ObjectsLogic" unique_id=1673575655 instance=ExtResource("6_efoht")]
+position = Vector2(1333, 933)
+rotation = 3.1415927
+Cell = Vector2i(21, 15)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33351" parent="ObjectsLogic" unique_id=2079886404 instance=ExtResource("6_efoht")]
+position = Vector2(1395, 933)
+rotation = 3.1415927
+Cell = Vector2i(22, 15)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33352" parent="ObjectsLogic" unique_id=1419946860 instance=ExtResource("6_efoht")]
+position = Vector2(1519, 871)
+rotation = 4.712389
+Cell = Vector2i(24, 14)
+AtlasCoords = Vector2i(1, 2)
+
+[node name="@StaticBody2D@33353" parent="ObjectsLogic" unique_id=77963257 groups=["Green"] instance=ExtResource("6_efoht")]
+position = Vector2(1457, 933)
+rotation = 4.712389
+Cell = Vector2i(23, 15)
+AtlasCoords = Vector2i(1, 11)
+
+[node name="@StaticBody2D@33354" parent="ObjectsLogic" unique_id=2055031552 groups=["Red"] instance=ExtResource("6_efoht")]
+position = Vector2(1395, 809)
+Cell = Vector2i(22, 13)
+AtlasCoords = Vector2i(0, 5)
+
+[node name="@Area2D@33355" parent="ObjectsLogic" unique_id=1476600298 groups=["Red"] instance=ExtResource("8_v5bes")]
+position = Vector2(1333, 623)
+Cell = Vector2i(21, 10)
+AtlasCoords = Vector2i(0, 3)
+Color = "Red"
+
+[node name="@Area2D@33356" parent="ObjectsLogic" unique_id=2064371021 groups=["Green"] instance=ExtResource("8_v5bes")]
+position = Vector2(1457, 623)
+Cell = Vector2i(23, 10)
+AtlasCoords = Vector2i(0, 9)
+Color = "Green"
+
+[node name="@StaticBody2D@33357" parent="ObjectsLogic" unique_id=541875491 groups=["Red"] instance=ExtResource("6_efoht")]
+position = Vector2(1705, 747)
+Cell = Vector2i(27, 12)
+AtlasCoords = Vector2i(0, 5)
+
+[node name="@Area2D@33358" parent="ObjectsLogic" unique_id=898513410 groups=["Yellow"] instance=ExtResource("8_v5bes")]
+position = Vector2(1705, 499)
+Cell = Vector2i(27, 8)
+AtlasCoords = Vector2i(0, 6)
+Color = "Yellow"
+
+[node name="@StaticBody2D@33359" parent="ObjectsLogic" unique_id=1188162094 groups=["Green"] instance=ExtResource("6_efoht")]
+position = Vector2(1457, 499)
+Cell = Vector2i(23, 8)
+AtlasCoords = Vector2i(0, 11)
+
+[node name="@Node@33360" type="Node" parent="ObjectsLogic" unique_id=145921248 groups=["Yellow"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(24, 10)
+AtlasCoords = Vector2i(8, 6)
+
+[node name="@Node@33361" type="Node" parent="ObjectsLogic" unique_id=313202513 groups=["Green"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(26, 8)
+AtlasCoords = Vector2i(8, 9)
+
+[node name="@Node@33362" type="Node" parent="ObjectsLogic" unique_id=884682140 groups=["Yellow"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(25, 7)
+AtlasCoords = Vector2i(7, 6)
+
+[node name="@Node@33363" type="Node" parent="ObjectsLogic" unique_id=685482392 groups=["Yellow"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(24, 7)
+AtlasCoords = Vector2i(6, 6)
+
+[node name="@Node@33364" type="Node" parent="ObjectsLogic" unique_id=1015033684 groups=["Yellow"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(23, 7)
+AtlasCoords = Vector2i(5, 6)
+
+[node name="@Node@33365" type="Node" parent="ObjectsLogic" unique_id=1627302744 groups=["Red"]]
+script = ExtResource("7_5ki38")
+Cell = Vector2i(28, 8)
+AtlasCoords = Vector2i(8, 3)
+
+[node name="@StaticBody2D@33366" parent="ObjectsLogic" unique_id=48769929 groups=["Red"] instance=ExtResource("6_efoht")]
+position = Vector2(1581, 623)
+Cell = Vector2i(25, 10)
+AtlasCoords = Vector2i(0, 5)
+
+[node name="@StaticBody2D@33367" parent="ObjectsLogic" unique_id=1193238040 instance=ExtResource("6_efoht")]
+position = Vector2(1643, 313)
+rotation = 3.1415927
+Cell = Vector2i(26, 5)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33368" parent="ObjectsLogic" unique_id=1470685144 instance=ExtResource("6_efoht")]
+position = Vector2(1395, 127)
+rotation = 3.1415927
+Cell = Vector2i(22, 2)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33369" parent="ObjectsLogic" unique_id=541637061 instance=ExtResource("6_efoht")]
+position = Vector2(1643, 127)
+rotation = 3.1415927
+Cell = Vector2i(26, 2)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33370" parent="ObjectsLogic" unique_id=1854488693 instance=ExtResource("6_efoht")]
+position = Vector2(1767, 127)
+rotation = 3.1415927
+Cell = Vector2i(28, 2)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@StaticBody2D@33371" parent="ObjectsLogic" unique_id=600475207 instance=ExtResource("6_efoht")]
+position = Vector2(1705, 127)
+rotation = 3.1415927
+Cell = Vector2i(27, 2)
+AtlasCoords = Vector2i(1, 1)
+
+[node name="@Area2D@33372" parent="ObjectsLogic" unique_id=2036851600 groups=["Red"] instance=ExtResource("8_v5bes")]
+position = Vector2(1829, 189)
+Cell = Vector2i(29, 3)
+AtlasCoords = Vector2i(0, 3)
+Color = "Red"
+
+[node name="@StaticBody2D@33373" parent="ObjectsLogic" unique_id=637822349 groups=["Red"] instance=ExtResource("6_efoht")]
+position = Vector2(1767, 313)
+rotation = 1.5707964
+Cell = Vector2i(28, 5)
+AtlasCoords = Vector2i(0, 4)
+
+[node name="@Area2D@33374" parent="ObjectsLogic" unique_id=1186190636 groups=["Red"] instance=ExtResource("8_v5bes")]
+position = Vector2(1643, 995)
+Cell = Vector2i(26, 16)
+AtlasCoords = Vector2i(0, 3)
+Color = "Red"
+
+[node name="@StaticBody2D@33375" parent="ObjectsLogic" unique_id=847342089 groups=["Green"] instance=ExtResource("6_efoht")]
+position = Vector2(1519, 747)
+rotation = 3.1415927
+Cell = Vector2i(24, 12)
+AtlasCoords = Vector2i(1, 10)
+
+[node name="@StaticBody2D@33376" parent="ObjectsLogic" unique_id=81228668 instance=ExtResource("6_efoht")]
+position = Vector2(1457, 375)
+rotation = 1.5707964
+Cell = Vector2i(23, 6)
+AtlasCoords = Vector2i(0, 1)
+
+[node name="PlatformsTileMap" type="TileMapLayer" parent="." unique_id=1916125565]
+z_index = 2
+position = Vector2(0, -28)
+scale = Vector2(0.25, 0.25)
+tile_map_data = PackedByteArray("AAAAABEAAAAAAAEAAAABABEAAAAAAAAAAAACABEAAAAAAAAAAAADABEAAAAAAAAAAAAEABEAAAAAAAAAAAAFABEAAAAAAAAAAAAGABEAAAAAAAEAAAAHABEAAAAAAAAAAAAIABEAAAAAAAAAAAAJABEAAAAAAAAAAAAKABEAAAAAAAAAAAALABEAAAAAAAEAAAAMABEAAAAAAAAAAAANABEAAAAAAAAAAAAOABEAAAAAAAAAAAAPABEAAAAAAAAAAAAQABEAAAAAAAEAAAARABEAAAAAAAAAAAASABEAAAAAAAAAAAATABEAAAAAAAAAAAAUABEAAAAAAAAAAAAVABEAAAAAAAAAAAAWABEAAAAAAAAAAAAXABEAAAAAAAAAAAAYABEAAAAAAAEAAAAZABEAAAAAAAAAAAAaABEAAAAAAAAAAAAbABEAAAAAAAAAAAAcABEAAAAAAAAAAAAdABEAAAAAAAAAAAAeABEAAAAAAAEAAAAAABIAAAAAAAEAAAABABIAAAAAAAEAAAACABIAAAAAAAEAAAADABIAAAAAAAEAAAAEABIAAAAAAAEAAAAFABIAAAAAAAEAAAAGABIAAAAAAAEAAAAHABIAAAAAAAEAAAAHABMAAAAAAAEAAAAGABMAAAAAAAEAAAAFABMAAAAAAAEAAAAEABMAAAAAAAEAAAADABMAAAAAAAEAAAACABMAAAAAAAEAAAABABMAAAAAAAEAAAAAABMAAAAAAAEAAAAAABQAAAAAAAEAAAABABQAAAAAAAEAAAACABQAAAAAAAEAAAADABQAAAAAAAEAAAAEABQAAAAAAAEAAAAFABQAAAAAAAEAAAAGABQAAAAAAAEAAAAHABQAAAAAAAEAAAAIABQAAAAAAAEAAAAJABQAAAAAAAEAAAAKABQAAAAAAAEAAAALABQAAAAAAAEAAAAMABQAAAAAAAEAAAANABQAAAAAAAEAAAAOABQAAAAAAAEAAAAPABQAAAAAAAEAAAAQABQAAAAAAAEAAAARABQAAAAAAAEAAAASABQAAAAAAAEAAAATABQAAAAAAAEAAAAUABQAAAAAAAEAAAAIABIAAAAAAAEAAAAIABMAAAAAAAEAAAAJABMAAAAAAAEAAAAKABMAAAAAAAEAAAALABMAAAAAAAEAAAAMABMAAAAAAAEAAAANABMAAAAAAAEAAAAOABMAAAAAAAEAAAAPABMAAAAAAAEAAAAPABIAAAAAAAEAAAAQABIAAAAAAAEAAAARABIAAAAAAAEAAAASABIAAAAAAAEAAAATABIAAAAAAAEAAAAUABIAAAAAAAEAAAAUABMAAAAAAAEAAAAVABMAAAAAAAEAAAAWABMAAAAAAAEAAAAXABMAAAAAAAEAAAAYABMAAAAAAAEAAAAZABMAAAAAAAEAAAAZABIAAAAAAAEAAAAaABIAAAAAAAEAAAAbABIAAAAAAAEAAAAcABIAAAAAAAEAAAAdABIAAAAAAAEAAAAdABMAAAAAAAEAAAAeABMAAAAAAAEAAAAeABQAAAAAAAEAAAAeABIAAAAAAAEAAAAcABMAAAAAAAEAAAAbABMAAAAAAAEAAAAaABMAAAAAAAEAAAATABMAAAAAAAEAAAASABMAAAAAAAEAAAARABMAAAAAAAEAAAAOABIAAAAAAAEAAAANABIAAAAAAAEAAAAMABIAAAAAAAEAAAALABIAAAAAAAEAAAAKABIAAAAAAAEAAAAJABIAAAAAAAEAAAAQABMAAAAAAAEAAAAVABIAAAAAAAEAAAAWABIAAAAAAAEAAAAXABIAAAAAAAEAAAAYABIAAAAAAAEAAAAcABQAAAAAAAEAAAAdABQAAAAAAAEAAAAbABQAAAAAAAEAAAAaABQAAAAAAAEAAAAZABQAAAAAAAEAAAAYABQAAAAAAAEAAAAXABQAAAAAAAEAAAAWABQAAAAAAAEAAAAVABQAAAAAAAEAAAD//xIAAAAAAAEAAAD+/xIAAAAAAAEAAAD9/xIAAAAAAAEAAAD8/xIAAAAAAAEAAAD7/xIAAAAAAAEAAAD7/xMAAAAAAAEAAAD8/xMAAAAAAAEAAAD8/xQAAAAAAAEAAAD9/xQAAAAAAAEAAAD+/xQAAAAAAAEAAAD//xQAAAAAAAEAAAD//xMAAAAAAAEAAAD+/xMAAAAAAAEAAAD9/xMAAAAAAAEAAAD7/xQAAAAAAAEAAAD6/xQAAAAAAAEAAAD6/xMAAAAAAAEAAAD6/xIAAAAAAAEAAAD5/xIAAAAAAAEAAAD5/xMAAAAAAAEAAAD5/xQAAAAAAAEAAAD4/xQAAAAAAAEAAAD4/xMAAAAAAAEAAAD4/xIAAAAAAAEAAAAfABIAAAAAAAEAAAAgABIAAAAAAAEAAAAhABIAAAAAAAEAAAAiABIAAAAAAAEAAAAjABIAAAAAAAEAAAAkABIAAAAAAAEAAAAlABIAAAAAAAEAAAAmABIAAAAAAAEAAAAmABMAAAAAAAEAAAAmABQAAAAAAAEAAAAlABQAAAAAAAEAAAAkABQAAAAAAAEAAAAjABQAAAAAAAEAAAAiABQAAAAAAAEAAAAhABQAAAAAAAEAAAAgABQAAAAAAAEAAAAfABQAAAAAAAEAAAAfABMAAAAAAAEAAAAgABMAAAAAAAEAAAAhABMAAAAAAAEAAAAiABMAAAAAAAEAAAAjABMAAAAAAAEAAAAkABMAAAAAAAEAAAAlABMAAAAAAAEAAAAfABEAAAAAAAEAAAAgABEAAAAAAAEAAAAhABEAAAAAAAEAAAAiABEAAAAAAAEAAAAjABEAAAAAAAEAAAAkABEAAAAAAAEAAAAlABEAAAAAAAEAAAAmABEAAAAAAAEAAAD//xEAAAAAAAEAAAD+/xEAAAAAAAEAAAD9/xEAAAAAAAEAAAD8/xEAAAAAAAEAAAD7/xEAAAAAAAEAAAD6/xEAAAAAAAEAAAD5/xEAAAAAAAEAAAD4/xEAAAAAAAEAAAAeAA4AAAAAAAEAAAAeAA0AAAAAAAEAAAAeAAwAAAAAAAEAAAAeAAsAAAAAAAEAAAAeAAoAAAAAAAEAAAAeAAkAAAAAAAEAAAAeAAgAAAAAAAEAAAAeAAcAAAAAAAEAAAAeAAYAAAAAAAEAAAAeAAUAAAAAAAEAAAAeAAQAAAAAAAEAAAAmABAAAAAAAAEAAAAlABAAAAAAAAEAAAAfAA4AAAAAAAEAAAAfAA0AAAAAAAEAAAAfAAwAAAAAAAEAAAAfAAsAAAAAAAEAAAAfAAoAAAAAAAEAAAAfAAkAAAAAAAEAAAAfAAgAAAAAAAEAAAAfAAcAAAAAAAEAAAAfAAYAAAAAAAEAAAAfAAUAAAAAAAEAAAAfAAQAAAAAAAEAAAAeAAMAAAAAAAEAAAAeAAIAAAAAAAEAAAAeAAAAAAAAAAEAAAAfAAAAAAAAAAEAAAAfAAIAAAAAAAEAAAAfAAMAAAAAAAEAAAAgAAgAAAAAAAEAAAAgAAcAAAAAAAEAAAAgAAYAAAAAAAEAAAAgAAUAAAAAAAEAAAAgAAQAAAAAAAEAAAAgAAMAAAAAAAEAAAAgAAIAAAAAAAEAAAAgAAAAAAAAAAEAAAAhAAAAAAAAAAEAAAAhAAIAAAAAAAEAAAAhAAMAAAAAAAEAAAAhAAQAAAAAAAEAAAAhAAUAAAAAAAEAAAAhAAYAAAAAAAEAAAAgAAkAAAAAAAEAAAAgAAoAAAAAAAEAAAAgAAsAAAAAAAEAAAAgAAwAAAAAAAEAAAAgAA0AAAAAAAEAAAAgAA4AAAAAAAEAAAAhAAoAAAAAAAEAAAAhAAsAAAAAAAEAAAAhAAwAAAAAAAEAAAAhAA0AAAAAAAEAAAAhAA4AAAAAAAEAAAAiAA4AAAAAAAEAAAAiAA0AAAAAAAEAAAAiAAwAAAAAAAEAAAAiAAsAAAAAAAEAAAAiAAoAAAAAAAEAAAAiAAkAAAAAAAEAAAAiAAgAAAAAAAEAAAAiAAcAAAAAAAEAAAAiAAYAAAAAAAEAAAAiAAUAAAAAAAEAAAAhAAkAAAAAAAEAAAAhAAgAAAAAAAEAAAAhAAcAAAAAAAEAAAAiAAQAAAAAAAEAAAAiAAMAAAAAAAEAAAAjAAkAAAAAAAEAAAAjAAoAAAAAAAEAAAAjAAsAAAAAAAEAAAAjAAwAAAAAAAEAAAAjAA0AAAAAAAEAAAAjAA4AAAAAAAEAAAAjAAUAAAAAAAEAAAAjAAQAAAAAAAEAAAAjAAMAAAAAAAEAAAAjAAYAAAAAAAEAAAAjAAcAAAAAAAEAAAAjAAgAAAAAAAEAAAAlAAkAAAAAAAEAAAAlAAoAAAAAAAEAAAAlAAsAAAAAAAEAAAAlAAwAAAAAAAEAAAAlAA0AAAAAAAEAAAAlAA4AAAAAAAEAAAAlAA8AAAAAAAEAAAAmAA8AAAAAAAEAAAAmAA4AAAAAAAEAAAAmAA0AAAAAAAEAAAAmAAwAAAAAAAEAAAAmAAsAAAAAAAEAAAAmAAoAAAAAAAEAAAAmAAkAAAAAAAEAAAAmAAgAAAAAAAEAAAAmAAcAAAAAAAEAAAAmAAYAAAAAAAEAAAAmAAUAAAAAAAEAAAAmAAQAAAAAAAEAAAAlAAQAAAAAAAEAAAAlAAUAAAAAAAEAAAAlAAYAAAAAAAEAAAAlAAgAAAAAAAEAAAAlAAcAAAAAAAEAAAAlAAMAAAAAAAEAAAAmAAMAAAAAAAEAAAAmAAIAAAAAAAEAAAAmAAEAAAAAAAEAAAAmAAAAAAAAAAEAAAAlAAAAAAAAAAEAAAAkAAAAAAAAAAEAAAAjAAAAAAAAAAEAAAAjAAIAAAAAAAEAAAAlAAIAAAAAAAEAAAAlAAEAAAAAAAEAAAAiAAAAAAAAAAEAAAAiAAIAAAAAAAEAAAAAAA4AAAAAAAEAAAAAAA0AAAAAAAEAAAAAAAwAAAAAAAEAAAAAAAsAAAAAAAEAAAAAAAoAAAAAAAEAAAAAAAkAAAAAAAEAAAAAAAgAAAAAAAEAAAAAAAcAAAAAAAEAAAAAAAYAAAAAAAEAAAAAAAUAAAAAAAEAAAAAAAQAAAAAAAEAAAAAAAMAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAAAAAAAAAEAAAD//wAAAAAAAAEAAAD+/wAAAAAAAAEAAAD9/wAAAAAAAAEAAAD8/wAAAAAAAAEAAAD7/wAAAAAAAAEAAAD6/wAAAAAAAAEAAAD5/wAAAAAAAAEAAAD5/wEAAAAAAAEAAAD5/wIAAAAAAAEAAAD5/wMAAAAAAAEAAAD5/wQAAAAAAAEAAAD5/wUAAAAAAAEAAAD5/wYAAAAAAAEAAAD5/wcAAAAAAAEAAAD5/wgAAAAAAAEAAAD5/wkAAAAAAAEAAAD5/woAAAAAAAEAAAD5/wsAAAAAAAEAAAD5/wwAAAAAAAEAAAD5/w0AAAAAAAEAAAD5/w4AAAAAAAEAAAD5/w8AAAAAAAEAAAD5/xAAAAAAAAEAAAD4/xAAAAAAAAEAAAD4/w8AAAAAAAEAAAD4/w4AAAAAAAEAAAD4/w0AAAAAAAEAAAD4/wwAAAAAAAEAAAD4/wsAAAAAAAEAAAD4/woAAAAAAAEAAAD4/wkAAAAAAAEAAAD4/wgAAAAAAAEAAAD4/wcAAAAAAAEAAAD4/wYAAAAAAAEAAAD4/wUAAAAAAAEAAAD4/wQAAAAAAAEAAAD4/wMAAAAAAAEAAAD4/wIAAAAAAAEAAAD4/wEAAAAAAAEAAAD4/wAAAAAAAAEAAAD6/wEAAAAAAAEAAAD7/wEAAAAAAAEAAAD8/wEAAAAAAAEAAAD9/wEAAAAAAAEAAAD+/wEAAAAAAAEAAAD//wEAAAAAAAEAAAD//wIAAAAAAAEAAAD//wMAAAAAAAEAAAD//wQAAAAAAAEAAAD//wUAAAAAAAEAAAD//wYAAAAAAAEAAAD//wcAAAAAAAEAAAD//wgAAAAAAAEAAAD//wkAAAAAAAEAAAD//woAAAAAAAEAAAD//wsAAAAAAAEAAAD//wwAAAAAAAEAAAD//w4AAAAAAAEAAAD//w0AAAAAAAEAAAD+/wIAAAAAAAEAAAD9/wIAAAAAAAEAAAD8/wIAAAAAAAEAAAD7/wIAAAAAAAEAAAD6/wIAAAAAAAEAAAD6/wMAAAAAAAEAAAD6/wQAAAAAAAEAAAD6/wUAAAAAAAEAAAD6/wYAAAAAAAEAAAD6/wcAAAAAAAEAAAD6/wgAAAAAAAEAAAD6/wkAAAAAAAEAAAD6/woAAAAAAAEAAAD6/wsAAAAAAAEAAAD6/wwAAAAAAAEAAAD6/w0AAAAAAAEAAAD6/w4AAAAAAAEAAAD6/w8AAAAAAAEAAAD6/xAAAAAAAAEAAAD7/xAAAAAAAAEAAAD7/w8AAAAAAAEAAAD7/w4AAAAAAAEAAAD7/w0AAAAAAAEAAAD7/wwAAAAAAAEAAAD7/wsAAAAAAAEAAAD7/woAAAAAAAEAAAD7/wkAAAAAAAEAAAD7/wgAAAAAAAEAAAD7/wcAAAAAAAEAAAD7/wQAAAAAAAEAAAD7/wMAAAAAAAEAAAD8/wMAAAAAAAEAAAD8/wQAAAAAAAEAAAD8/wUAAAAAAAEAAAD8/wYAAAAAAAEAAAD8/wcAAAAAAAEAAAD8/wgAAAAAAAEAAAD8/wkAAAAAAAEAAAD8/woAAAAAAAEAAAD8/wsAAAAAAAEAAAD8/wwAAAAAAAEAAAD8/w0AAAAAAAEAAAD8/w4AAAAAAAEAAAD8/w8AAAAAAAEAAAD8/xAAAAAAAAEAAAD9/xAAAAAAAAEAAAD9/w8AAAAAAAEAAAD9/w4AAAAAAAEAAAD9/w0AAAAAAAEAAAD9/wwAAAAAAAEAAAD9/wsAAAAAAAEAAAD9/woAAAAAAAEAAAD9/wkAAAAAAAEAAAD9/wgAAAAAAAEAAAD9/wcAAAAAAAEAAAD9/wYAAAAAAAEAAAD9/wUAAAAAAAEAAAD9/wQAAAAAAAEAAAD9/wMAAAAAAAEAAAD+/wMAAAAAAAEAAAD+/wQAAAAAAAEAAAD+/wUAAAAAAAEAAAD+/wYAAAAAAAEAAAD+/wcAAAAAAAEAAAD+/wgAAAAAAAEAAAD+/wkAAAAAAAEAAAD+/woAAAAAAAEAAAD+/wsAAAAAAAEAAAD+/wwAAAAAAAEAAAD+/w0AAAAAAAEAAAD+/w4AAAAAAAEAAAD+/w8AAAAAAAEAAAD+/xAAAAAAAAEAAAD7/wYAAAAAAAEAAAD7/wUAAAAAAAEAAAAeAP//AAAAAAEAAAAeAP7/AAAAAAEAAAAeAP3/AAAAAAEAAAAfAP3/AAAAAAEAAAAgAP3/AAAAAAEAAAAmAP3/AAAAAAEAAAAmAP7/AAAAAAEAAAAmAP//AAAAAAEAAAAlAP7/AAAAAAEAAAAlAP3/AAAAAAEAAAAkAP3/AAAAAAEAAAAjAP3/AAAAAAEAAAAiAP3/AAAAAAEAAAAhAP7/AAAAAAEAAAAgAP7/AAAAAAEAAAAfAP7/AAAAAAEAAAAfAP//AAAAAAEAAAAgAP//AAAAAAEAAAAhAP//AAAAAAEAAAAiAP//AAAAAAEAAAAiAP7/AAAAAAEAAAAjAP7/AAAAAAEAAAAhAP3/AAAAAAEAAAAjAP//AAAAAAEAAAAkAP//AAAAAAEAAAAlAP//AAAAAAEAAAAkAP7/AAAAAAEAAAAAAP//AAAAAAEAAAAAAP7/AAAAAAEAAAAAAP3/AAAAAAEAAAD4//3/AAAAAAEAAAD4//7/AAAAAAEAAAD4////AAAAAAEAAAD5////AAAAAAEAAAD5//7/AAAAAAEAAAD5//3/AAAAAAEAAAD6//7/AAAAAAEAAAD7//7/AAAAAAEAAAD7//3/AAAAAAEAAAD6//3/AAAAAAEAAAD6////AAAAAAEAAAD7////AAAAAAEAAAD8////AAAAAAEAAAD8//7/AAAAAAEAAAD8//3/AAAAAAEAAAD9////AAAAAAEAAAD+//7/AAAAAAEAAAD+//3/AAAAAAEAAAD9//3/AAAAAAEAAAD9//7/AAAAAAEAAAD+////AAAAAAEAAAD/////AAAAAAEAAAD///7/AAAAAAEAAAD///3/AAAAAAEAAAAdAP3/AAAAAAEAAAAcAP3/AAAAAAEAAAAbAP3/AAAAAAEAAAAaAP3/AAAAAAEAAAAZAP3/AAAAAAEAAAAYAP3/AAAAAAEAAAAXAP3/AAAAAAEAAAAWAP3/AAAAAAEAAAAVAP3/AAAAAAEAAAAUAP3/AAAAAAEAAAATAP3/AAAAAAEAAAASAP3/AAAAAAEAAAARAP3/AAAAAAEAAAAQAP3/AAAAAAEAAAAPAP3/AAAAAAEAAAAOAP3/AAAAAAEAAAANAP3/AAAAAAEAAAAMAP3/AAAAAAEAAAALAP3/AAAAAAEAAAAKAP3/AAAAAAEAAAAJAP3/AAAAAAEAAAAIAP3/AAAAAAEAAAAHAP3/AAAAAAEAAAAGAP3/AAAAAAEAAAAFAP3/AAAAAAEAAAAEAP3/AAAAAAEAAAADAP3/AAAAAAEAAAACAP3/AAAAAAEAAAABAP3/AAAAAAEAAAABAP7/AAAAAAEAAAACAP7/AAAAAAEAAAADAP7/AAAAAAEAAAAEAP7/AAAAAAEAAAAFAP7/AAAAAAEAAAAGAP7/AAAAAAEAAAAHAP7/AAAAAAEAAAAIAP7/AAAAAAEAAAAJAP7/AAAAAAEAAAAKAP7/AAAAAAEAAAALAP7/AAAAAAEAAAAMAP7/AAAAAAEAAAANAP7/AAAAAAEAAAAOAP7/AAAAAAEAAAAPAP7/AAAAAAEAAAAQAP7/AAAAAAEAAAARAP7/AAAAAAEAAAASAP7/AAAAAAEAAAATAP7/AAAAAAEAAAAUAP7/AAAAAAEAAAAVAP7/AAAAAAEAAAAWAP7/AAAAAAEAAAAXAP7/AAAAAAEAAAAYAP7/AAAAAAEAAAAZAP7/AAAAAAEAAAAaAP7/AAAAAAEAAAAbAP7/AAAAAAEAAAAcAP7/AAAAAAEAAAAdAP7/AAAAAAEAAAAdAP//AAAAAAEAAAAcAP//AAAAAAEAAAAbAP//AAAAAAEAAAAaAP//AAAAAAEAAAAZAP//AAAAAAEAAAAYAP//AAAAAAEAAAAXAP//AAAAAAEAAAAWAP//AAAAAAEAAAAVAP//AAAAAAEAAAAUAP//AAAAAAEAAAATAP//AAAAAAEAAAASAP//AAAAAAEAAAARAP//AAAAAAEAAAAQAP//AAAAAAEAAAAPAP//AAAAAAEAAAAOAP//AAAAAAEAAAANAP//AAAAAAEAAAAMAP//AAAAAAEAAAALAP//AAAAAAEAAAAKAP//AAAAAAEAAAAJAP//AAAAAAEAAAAIAP//AAAAAAEAAAAHAP//AAAAAAEAAAAGAP//AAAAAAEAAAADAP//AAAAAAEAAAACAP//AAAAAAEAAAABAP//AAAAAAEAAAAEAP//AAAAAAEAAAAFAP//AAAAAAEAAAABAAAAAAAAAAEAAAACAAAAAAAAAAEAAAADAAAAAAAAAAEAAAAEAAAAAAAAAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAAAAAEAAAAHAAAAAAAAAAEAAAAIAAAAAAAAAAEAAAAJAAAAAAAAAAEAAAAKAAAAAAAAAAEAAAALAAAAAAAAAAEAAAAMAAAAAAAAAAEAAAANAAAAAAAAAAEAAAAOAAAAAAAAAAEAAAAPAAAAAAAAAAEAAAAQAAAAAAAAAAEAAAARAAAAAAAAAAEAAAASAAAAAAAAAAEAAAATAAAAAAAAAAEAAAAUAAAAAAAAAAEAAAAVAAAAAAAAAAEAAAAWAAAAAAAAAAEAAAAXAAAAAAAAAAEAAAAYAAAAAAAAAAEAAAAZAAAAAAAAAAEAAAAaAAAAAAAAAAEAAAAbAAAAAAAAAAEAAAAcAAAAAAAAAAEAAAAdAAAAAAAAAAEAAAAiAA8AAAAAAAEAAAAhAA8AAAAAAAEAAAAjAA8AAAAAAAEAAAAeAA8AAAAAAAEAAAAfAA8AAAAAAAEAAAAgAA8AAAAAAAEAAAAAAA8AAAAAAAEAAAD//w8AAAAAAAEAAAD//xAAAAAAAAEAAAAAABAAAAAAAAEAAAAeABAAAAAAAAEAAAAfABAAAAAAAAEAAAAgABAAAAAAAAEAAAAhABAAAAAAAAEAAAAiABAAAAAAAAEAAAAjABAAAAAAAAEAAAAkABAAAAAAAAEAAAAkAA8AAAAAAAEAAAAkAA4AAAAAAAEAAAAkAA0AAAAAAAEAAAAkAAwAAAAAAAEAAAAkAAsAAAAAAAEAAAAkAAoAAAAAAAEAAAAkAAkAAAAAAAEAAAAkAAgAAAAAAAEAAAAkAAcAAAAAAAEAAAAkAAYAAAAAAAEAAAAkAAUAAAAAAAEAAAAkAAQAAAAAAAEAAAAkAAMAAAAAAAEAAAAkAAIAAAAAAAEAAAAkAAEAAAAAAAEAAAAjAAEAAAAAAAEAAAAiAAEAAAAAAAEAAAAhAAEAAAAAAAEAAAAgAAEAAAAAAAEAAAAfAAEAAAAAAAEAAAAeAAEAAAAAAAEAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAGABAAAAAAAAEAAAAGAA8AAAAAAAEAAAAGAA4AAAAAAAEAAAAGAA0AAAAEAAIAAAAIAA0AAAAAAAAAAAAHAA0AAAAAAAAAAAAJAA0AAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAABAAUAAAAKAAoAAAAAAAEAAAAKAA0AAAAAAAAAAAALAA0AAAAAAAAAAAAMAA0AAAAAAAAAAAANAA0AAAAAAAAAAAAOAA0AAAAFAAIAAAAFAAoAAAAAAAAAAAAEAAoAAAAEAAQAAAAEAA0AAAAFAAQAAAADAA0AAAAAAAAAAAACAA0AAAAAAAAAAAABAAsAAAAFAAIAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAFAAQAAAAOAAoAAAAFAAQAAAANAAoAAAAAAAAAAAAMAAoAAAAAAAEAAAALAAoAAAAAAAEAAAAJAAkAAAABAAQAAAAKAAkAAAAAAAEAAAAKAAgAAAAAAAEAAAAKAAcAAAAAAAEAAAAKAAYAAAAFAAIAAAAJAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAFAAYAAAAEAAQAAAAEAAQAAAAAAAEAAAAEAAMAAAAEAAIAAAABAAIAAAAAAAEAAAABAAEAAAAAAAEAAAAFAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAADAAQAAAAAAAMAAAAKAAMAAAAAAAAAAAALAAMAAAAFAAQAAAAEAAUAAAAAAAEAAAAOAAMAAAAAAAEAAAAOAAIAAAAAAAEAAAAOAAEAAAAAAAEAAAAOAAQAAAAAAAEAAAAOAAUAAAAAAAEAAAAOAAYAAAAAAAEAAAANAAYAAAAAAAAAAAAMAAYAAAAEAAQAAAALAAgAAAAFAAIAAAALAAkAAAAAAAEAAAAMAAkAAAAFAAIAAAAOAAcAAAAAAAEAAAAQAAoAAAAAAAEAAAAQAAsAAAAAAAEAAAAQAAwAAAAAAAEAAAAQAA0AAAAAAAEAAAAQABAAAAACAAAAAAAOAA4AAAACAAEAAAALABAAAAACAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAEAAAAQAAkAAAAAAAEAAAAQAA4AAAACAAEAAAABAA0AAAAAAAEAAAABAAwAAAAAAAEAAAARAA0AAAACAAIAAAATAA0AAAAEAAMAAAATAAwAAAAAAAEAAAATAAsAAAAAAAEAAAATAAoAAAAAAAEAAAATAAkAAAAAAAEAAAATAAgAAAAAAAEAAAATAAcAAAAAAAEAAAATAAYAAAAAAAEAAAATAAUAAAAAAAEAAAATAAQAAAAAAAEAAAATAAMAAAACAAAAAAASAAoAAAAEAAQAAAARAAcAAAAFAAQAAAAQAAQAAAAEAAMAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAAGAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAQAAMAAAACAAAAAAAUAA4AAAAEAAMAAAAUAA0AAAAAAAAAAAAPAAEAAAAAAAEAAAAUAAYAAAAFAAQAAAAVAAEAAAAAAAEAAAAVAAIAAAAAAAEAAAAVAAMAAAAAAAEAAAAVAAQAAAAEAAMAAAAWAAQAAAAFAAIAAAAWAAUAAAAAAAEAAAAWAAYAAAAAAAEAAAAWAAcAAAAAAAEAAAAWAAgAAAAAAAEAAAAVAAkAAAAEAAQAAAAWAAkAAAAAAAEAAAAUAAsAAAAAAAAAAAAVAAsAAAAAAAAAAAAWAAsAAAAAAAAAAAAXAAsAAAAAAAAAAAAXAAkAAAAFAAQAAAAVAA4AAAAAAAEAAAAWAA4AAAAFAAQAAAAYABAAAAAAAAEAAAAYAA8AAAAEAAIAAAAZAA8AAAAFAAMAAAAZAA4AAAAAAAEAAAAZAA0AAAACAAAAAAAVAA0AAAAFAAIAAAAYAAsAAAAAAAAAAAAZAAsAAAAFAAQAAAAaAA4AAAAAAAAAAAAbAA0AAAAEAAIAAAAbAA4AAAAFAAMAAAAcAA0AAAAFAAMAAAAcAAwAAAAAAAEAAAAcAAsAAAAAAAEAAAAcAAoAAAAAAAEAAAAcAAkAAAAFAAIAAAAcAAcAAAAFAAQAAAAbAAkAAAAAAAAAAAAaAAkAAAAEAAQAAAAaAAcAAAAEAAQAAAAbAAcAAAAAAAEAAAAbAAYAAAAAAAEAAAAbAAUAAAACAAUAAAAbAAQAAAACAAQAAAAaAAQAAAAAAAAAAAAZAAQAAAAEAAQAAAAXAAUAAAACAAIAAAAWAAEAAAAAAAEAAAAXAAEAAAAAAAEAAAAYAAEAAAAAAAEAAAAZAAEAAAAAAAEAAAAaAAEAAAAAAAEAAAAbAAEAAAAAAAEAAAAcAAEAAAAAAAEAAAAdAAEAAAAAAAEAAAAYAAMAAAABAAAAAAAdAAQAAAAEAAQAAAADAAUAAAAEAAMAAAA=")
+tile_set = ExtResource("10_gr3p1")
+
+[connection signal="timeout" from="SpawnTimer" to="." method="OnSpawnTimeout"]

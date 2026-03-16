@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://dxrdrn2rxsmj3"]
+
+[ext_resource type="FontFile" uid="uid://cycg40vq02yc2" path="res://textures/fonts/kaph-regular.otf" id="1_q233q"]
+
+[resource]
+default_font = ExtResource("1_q233q")
+default_font_size = 24

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b537p32sq7l0g"]
+
+[ext_resource type="Script" uid="uid://bohwc857xyf7j" path="res://scripts/Platform.cs" id="1_ba0x2"]
+
+[sub_resource type="Gradient" id="Gradient_sgp6g"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.3336638, 0.23175961, 0.13328135, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o5qli"]
+gradient = SubResource("Gradient_sgp6g")
+width = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(1, 1)
+
+[node name="Platform" type="AnimatableBody2D" unique_id=425578262]
+scale = Vector2(128, 32)
+script = ExtResource("1_ba0x2")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=352019245]
+texture = SubResource("GradientTexture1D_o5qli")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1510349930]
+scale = Vector2(1, 0.9)
+shape = SubResource("RectangleShape2D_0wfyh")

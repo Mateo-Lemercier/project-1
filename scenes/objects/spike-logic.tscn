@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://btb7n2aptubv6"]
+
+[ext_resource type="Script" uid="uid://cfiulunqs8d82" path="res://scripts/objects/SpikeObject.cs" id="1_eojf4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tkmqy"]
+size = Vector2(56, 13)
+
+[node name="SpikeLogic" type="StaticBody2D" unique_id=50842954 groups=["Damages"]]
+collision_layer = 4
+script = ExtResource("1_eojf4")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=114614018]
+position = Vector2(0, 24.5)
+shape = SubResource("RectangleShape2D_tkmqy")

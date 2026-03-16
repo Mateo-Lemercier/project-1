@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://csc3l7hjo7jhn"]
+
+[ext_resource type="Script" uid="uid://cskuitejdwh2d" path="res://scripts/Main.cs" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://iw0c6w0hyvkn" path="res://scenes/menus/main.tscn" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://bhh2x4uorj4d5" path="res://scenes/menus/settings.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://cuib815qeh8ei" path="res://scenes/menus/level-selector.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://u6eb1db1xn8d" path="res://scenes/menus/pause.tscn" id="5_tbgi4"]
+
+[node name="Main" type="Node" unique_id=1174836642]
+script = ExtResource("1_tbgi4")
+
+[node name="MainMenu" parent="." unique_id=84267204 instance=ExtResource("2_jyhfs")]
+
+[node name="LevelsMenu" parent="." unique_id=165989328 instance=ExtResource("4_tefeu")]
+visible = false
+
+[node name="SettingsMenu" parent="." unique_id=578160263 instance=ExtResource("3_tbgi4")]
+visible = false
+
+[node name="PauseMenu" parent="." unique_id=1456282596 instance=ExtResource("5_tbgi4")]
+visible = false

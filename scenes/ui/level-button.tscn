@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b52xi0m21b7or"]
+
+[ext_resource type="Theme" uid="uid://cyekg5unnw0sn" path="res://resources/themes/button-primary.tres" id="1_fcos0"]
+[ext_resource type="Texture2D" uid="uid://dtd4cn1dpys0w" path="res://textures/ui/button-green-short.png" id="2_26kbd"]
+
+[node name="Level1" type="Button" unique_id=2046836645]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = -639.99976
+offset_bottom = -220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_fcos0")
+theme_override_colors/font_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_focus_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_hover_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_disabled_color = Color(0.972549, 0.972549, 0.972549, 1)
+button_mask = 3
+text = "Level ?"
+icon = ExtResource("2_26kbd")
+flat = true
+icon_alignment = 1
+expand_icon = true

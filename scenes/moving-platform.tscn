@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cq72if1nljqc1"]
+
+[ext_resource type="Script" uid="uid://duesumehkpd5i" path="res://scripts/MovingPlatform.cs" id="1_bi5mh"]
+[ext_resource type="PackedScene" uid="uid://b537p32sq7l0g" path="res://scenes/platform.tscn" id="2_05wh8"]
+
+[node name="MovingPlatform" type="Node2D" unique_id=1965640804]
+script = ExtResource("1_bi5mh")
+offset = Vector2(0, -256)
+metadata/_edit_group_ = true
+
+[node name="Platform" parent="." unique_id=425578262 instance=ExtResource("2_05wh8")]

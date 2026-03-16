@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://u6eb1db1xn8d"]
+
+[ext_resource type="PackedScene" uid="uid://dnh7uen0bomgc" path="res://scenes/ui/button-long.tscn" id="1_iohl6"]
+[ext_resource type="PackedScene" uid="uid://dtfqypn0nsqyl" path="res://scenes/ui/button-menu.tscn" id="2_q52mi"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_q52mi"]
+action = &"pause-restart"
+pressed = true
+
+[sub_resource type="Shortcut" id="Shortcut_ino5w"]
+events = [SubResource("InputEventAction_q52mi")]
+
+[node name="PauseMenu" type="Control" unique_id=1456282596]
+z_index = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=320906309]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="Restart" parent="." unique_id=1970452908 instance=ExtResource("1_iohl6")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -236.0
+offset_right = 160.0
+offset_bottom = -108.0
+grow_horizontal = 2
+grow_vertical = 2
+shortcut = SubResource("Shortcut_ino5w")
+text = "Restart"
+
+[node name="Settings" parent="." unique_id=2100134476 instance=ExtResource("2_q52mi")]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 464.0
+offset_right = 1120.0
+offset_bottom = 592.0
+text = "Settings"
+
+[node name="Main Menu" parent="." unique_id=568106 instance=ExtResource("2_q52mi")]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 624.0
+offset_right = 1120.0
+offset_bottom = 752.0
+text = "Main Menu"
+
+[node name="Quit" parent="." unique_id=1779419460 instance=ExtResource("1_iohl6")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = 244.0
+offset_right = 160.0
+offset_bottom = 372.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit"

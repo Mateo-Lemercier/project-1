@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bhh2x4uorj4d5"]
+
+[ext_resource type="Texture2D" uid="uid://d5anaa2hle2i" path="res://textures/platforms/dirt-full.png" id="1_e7wif"]
+[ext_resource type="Texture2D" uid="uid://4rygtykf5iik" path="res://textures/platforms/grass-full.png" id="2_e7wif"]
+[ext_resource type="PackedScene" uid="uid://bq3filmav2eyr" path="res://scenes/ui/button-back.tscn" id="3_e7wif"]
+
+[node name="SettingsMenu" type="Control" unique_id=578160263]
+z_index = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=1927828253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2048.0
+offset_bottom = 1152.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.484, 0.484)
+texture = ExtResource("1_e7wif")
+stretch_mode = 1
+
+[node name="Background2" type="TextureRect" parent="." unique_id=1717090904]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = 2048.0
+offset_bottom = 248.0
+grow_horizontal = 2
+scale = Vector2(0.484, 0.484)
+texture = ExtResource("2_e7wif")
+stretch_mode = 1
+
+[node name="Back" parent="." unique_id=341095659 instance=ExtResource("3_e7wif")]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 176.0
+offset_bottom = 128.0

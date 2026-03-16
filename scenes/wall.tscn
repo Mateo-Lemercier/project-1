@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cgw88idsiwxse"]
+
+[sub_resource type="Gradient" id="Gradient_tefeu"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.3336638, 0.23175961, 0.13328135, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o5qli"]
+gradient = SubResource("Gradient_tefeu")
+width = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(1, 1)
+
+[node name="Wall" type="StaticBody2D" unique_id=2091158338]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1060466474]
+texture = SubResource("GradientTexture1D_o5qli")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=156805812]
+shape = SubResource("RectangleShape2D_0wfyh")

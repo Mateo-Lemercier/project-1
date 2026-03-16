@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dtfqypn0nsqyl"]
+
+[ext_resource type="Theme" uid="uid://cyekg5unnw0sn" path="res://resources/themes/button-primary.tres" id="1_y80lc"]
+[ext_resource type="Texture2D" uid="uid://26061slo3mmf" path="res://textures/ui/button-orange-long.png" id="2_xkfig"]
+[ext_resource type="Script" uid="uid://bv1f631h1wo2" path="res://scripts/ButtonMenu.cs" id="3_xkfig"]
+
+[node name="Button" type="Button" unique_id=2100134476]
+offset_right = 320.0
+offset_bottom = 128.0
+theme = ExtResource("1_y80lc")
+theme_override_colors/font_color = Color(0.973535, 0.9735351, 0.973535, 1)
+theme_override_colors/font_focus_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_hover_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_disabled_color = Color(0.972549, 0.972549, 0.972549, 1)
+theme_override_colors/font_outline_color = Color(0.972549, 0.972549, 0.972549, 1)
+button_mask = 3
+text = "Button"
+icon = ExtResource("2_xkfig")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_xkfig")
